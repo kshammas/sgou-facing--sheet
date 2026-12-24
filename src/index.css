@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-doc-serif: 'Source Serif 4', 'Noto Serif Malayalam', 'Noto Sans Malayalam', Georgia, serif;
+    --font-doc-sans: 'Plus Jakarta Sans', 'Noto Sans Malayalam', Arial, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-ui);
+    background-color: #f7f5f0;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-doc-serif {
+  font-family: var(--font-doc-serif);
+}
+
+.font-doc-sans {
+  font-family: var(--font-doc-sans);
+}
+
+/* Ensure crisp A4 printing with zero UI chrome */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    visibility: visible !important;
+  }
+
+  .print-a4-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-a4-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+}

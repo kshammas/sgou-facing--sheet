@@ -1,0 +1,6 @@
+{
+  "name": "SGOU Assignment Facing Sheet Generator",
+  "description": "Generate printable A4 two-page facing sheets for Sreenarayanaguru Open University (SGOU) handwritten assignments with local auto-save, signature background removal, and PDF/JPG export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
