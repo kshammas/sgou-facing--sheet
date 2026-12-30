@@ -11,6 +11,7 @@ import { A4PageOne } from './components/A4PageOne';
 import { A4PageTwo } from './components/A4PageTwo';
 import { A4PreviewStage } from './components/A4PreviewStage';
 import { AssignmentForm } from './components/AssignmentForm';
+import { InfoModal, InfoSection } from './components/InfoModal';
 import { SgouCrest } from './components/SgouCrest';
 import {
   FacingSheetData,
@@ -50,6 +51,7 @@ export default function App() {
   const [bulkProgressPercent, setBulkProgressPercent] = useState<number | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [saveFeedback, setSaveFeedback] = useState<SaveStorageResult>('saved');
+  const [activeInfoSection, setActiveInfoSection] = useState<InfoSection | null>(null);
 
   const exportPage1Ref = useRef<HTMLDivElement | null>(null);
   const exportPage2Ref = useRef<HTMLDivElement | null>(null);
@@ -367,7 +369,7 @@ export default function App() {
           : 'Download PDF';
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-stone-900">
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-stone-900">
       {/* Top Bar (3-zone contract, hidden on print) */}
       <header className="no-print sticky top-0 z-30 bg-[#F7F5F0]/95 backdrop-blur-sm border-b border-[#DFDBD2]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-8">
@@ -440,7 +442,7 @@ export default function App() {
       </header>
 
       {/* Main Workspace (hidden on print) */}
-      <main id="top" className="no-print max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+      <main id="top" className="no-print flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
         {/* Workspace Title & Export Ribbon */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#DFDBD2]">
           <div className="space-y-3">
@@ -697,6 +699,59 @@ export default function App() {
           </div>
         </div>
       </main>
+
+      {/* Site Footer (hidden on print) */}
+      <footer className="no-print mt-4 border-t border-[#DFDBD2] bg-[#F7F5F0]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-medium text-stone-700">
+              SGOU Assignment Facing Sheet Generator
+            </p>
+            <p className="text-[11px] text-stone-500">
+              Independent student utility · Not officially affiliated with Sreenarayanaguru Open University
+            </p>
+          </div>
+          <nav
+            aria-label="Footer information"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-stone-600"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveInfoSection('about')}
+              className="min-h-[36px] hover:text-[#13294B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              About
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveInfoSection('privacy')}
+              className="min-h-[36px] hover:text-[#13294B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveInfoSection('faq')}
+              className="min-h-[36px] hover:text-[#13294B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              FAQ
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveInfoSection('contact')}
+              className="min-h-[36px] hover:text-[#13294B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Contact
+            </button>
+          </nav>
+        </div>
+      </footer>
+
+      <InfoModal
+        activeSection={activeInfoSection}
+        onSelectSection={setActiveInfoSection}
+        onClose={() => setActiveInfoSection(null)}
+      />
 
       {/* Unscaled 1:1 A4 Pages for High-DPI PDF/JPG/HTML Capture & Native @media print */}
       {data.workspaceMode === 'single' ? (
